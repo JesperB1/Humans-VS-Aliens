@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c675467fpaqw0"]
+
+[ext_resource type="Script" uid="uid://cgrrsf8bn8bvj" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="Texture2D" uid="uid://dvrjwa7c80op4" path="res://Skarmbild_2026-04-22_104608-removebg-preview.png" id="2_4gyqm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4gyqm"]
+
+[node name="Enemy" type="PathFollow2D" unique_id=11577930]
+loop = false
+script = ExtResource("1_7k104")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1500119629]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_4gyqm")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1905101760]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=111173424]
+shape = SubResource("CircleShape2D_4gyqm")
+
+[node name="HealthLabel" type="Label" parent="." unique_id=910899841]
+offset_left = -15.0
+offset_top = -35.0
+offset_right = 25.0
+offset_bottom = -12.0
+text = "30"

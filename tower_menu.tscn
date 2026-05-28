@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dhjff3kylcy68"]
+
+[ext_resource type="Texture2D" uid="uid://crf6shfo3ta74" path="res://bild_2026-04-22_112112871-removebg-preview.png" id="1_1iuhh"]
+
+[node name="TowerMenu" type="Node2D" unique_id=143826576]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2027237352]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_1iuhh")

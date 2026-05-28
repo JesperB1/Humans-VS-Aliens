@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://tpwqdeb0oawo"]
+
+[ext_resource type="Script" uid="uid://3w2nkawuj6mv" path="res://build_spot.gd" id="1_u5s57"]
+[ext_resource type="Texture2D" uid="uid://buxrnlyxaqy3m" path="res://Skarmbild_2026-04-22_103622-removebg-preview.png" id="2_itqhb"]
+[ext_resource type="Texture2D" uid="uid://crf6shfo3ta74" path="res://bild_2026-04-22_112112871-removebg-preview.png" id="3_itqhb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c38qj"]
+radius = 70.028564
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c38qj"]
+size = Vector2(58.5, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2yecl"]
+size = Vector2(59.5, 57.25)
+
+[node name="BuildSpot" type="Node2D" unique_id=1695071314]
+script = ExtResource("1_u5s57")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1521614265]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_itqhb")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1946769422]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=351090848]
+position = Vector2(-2, -52)
+shape = SubResource("CircleShape2D_c38qj")
+
+[node name="Menu" type="Node2D" parent="." unique_id=1213000815]
+
+[node name="Sprite2D" type="Sprite2D" parent="Menu" unique_id=1766932914]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_itqhb")
+
+[node name="AR_Area" type="Area2D" parent="Menu" unique_id=1582216145]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Menu/AR_Area" unique_id=1592192808]
+position = Vector2(-104.25, -51)
+shape = SubResource("RectangleShape2D_c38qj")
+
+[node name="Knife_Area" type="Area2D" parent="Menu" unique_id=1334654070]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Menu/Knife_Area" unique_id=41702351]
+position = Vector2(-5.75, -52.375)
+shape = SubResource("RectangleShape2D_2yecl")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="input_event" from="Menu/AR_Area" to="." method="_on_ar_area_input_event"]
+[connection signal="input_event" from="Menu/Knife_Area" to="." method="_on_knife_area_input_event"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://crlvr1117ooom"]
+
+[ext_resource type="Script" uid="uid://gxvg3qmyynhq" path="res://tower.gd" id="1_k1sas"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vedim"]
+radius = 100.0
+
+[node name="Tower" type="Node2D" unique_id=1776655399]
+script = ExtResource("1_k1sas")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1396338337]
+position = Vector2(0, 0.14999695)
+scale = Vector2(0.2, 0.20059171)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=775893241]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=853837244]
+shape = SubResource("CircleShape2D_vedim")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
